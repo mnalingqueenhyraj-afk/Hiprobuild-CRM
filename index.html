@@ -479,7 +479,7 @@ function inbox(){
  <div class="card">${L.map(e=>`<div class="row" style="align-items:flex-start">
   <div class="grow"><div class="t">${esc(e.from_name||e.from_email)} <span class="m" style="font-weight:400">${esc(e.from_email||"")}</span></div>
    <div style="font-weight:600;margin-top:3px">${esc(e.subject||"(no subject)")}</div>
-   <div class="m" style="margin-top:3px;white-space:pre-line;max-height:60px;overflow:hidden">${esc((e.snippet||"").slice(0,240))}</div>
+   <div class="m" style="margin-top:3px;white-space:pre-line;max-height:60px;overflow:hidden">${esc((e.snippet||"").replace(/&#0?39;/g,"'").replace(/&amp;/g,"&").slice(0,240))}</div>
    <div class="m" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${e.reason?`<span class="pill">${esc(e.reason)}</span>`:""}${e.lead_id?`<span class="pill p-Cold" style="cursor:pointer" onclick="openLead('${e.lead_id}')">👤 ${esc(nameOf(e.lead_id))}</span>`:""}</div></div>
   <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:120px"><div class="m">${ago(e.received_at)}</div>
    ${e.status==="New"?`<button class="btn sky sm" onclick="emailToLead('${e.id}')">Make lead</button><button class="btn ghost sm" onclick="notLead('${e.id}')">Not a lead</button>`:""}
@@ -493,7 +493,8 @@ function emailToLead(id){const e=S.emails.find(x=>x.id===id);S._fromEmail=id;
  openLead(null,null,{name:site?"":(e.from_name&&e.from_name!==e.from_email?e.from_name:""),email:site?"":e.from_email,source:site&&/trustedtrader/.test(e.from_email)?"Trusted Trader":"Email",message:(e.subject?e.subject+"\n\n":"")+(e.snippet||""),
   services:SERVICES.filter(sv=>((e.subject||"")+" "+(e.snippet||"")).toLowerCase().includes(sv.toLowerCase().split(" ")[0].replace("-plan","")))});}
 async function notLead(id){const e=S.emails.find(x=>x.id===id);
- const block=confirm(`Mark as not a lead.\n\nAlso block ${e.from_email} so future emails from them are skipped?\n\nOK = block sender, Cancel = just this email`);
+ const site=(e.reason||"").startsWith("Enquiry site");
+ const block=!site&&confirm(`Mark as not a lead.\n\nAlso block ${e.from_email} so future emails from them are skipped?\n\nOK = block sender, Cancel = just this email`);
  await setEmail(id,"Ignored");
  if(block&&e.from_email){if(DEMO){toast("Sender blocked");return}
   const {data}=await sb.from("settings").select("value").eq("key","email_block").maybeSingle();const list=(data&&data.value)||[];
