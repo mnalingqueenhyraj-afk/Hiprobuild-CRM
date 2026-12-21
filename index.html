@@ -2,11 +2,16 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hiprobuild CRM</title>
 <meta name="theme-color" content="#141E36">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 929 680'%3E%3Crect x='-60' y='-60' width='929' height='680' rx='140' fill='%23141E36'/%3E%3Cg fill='%238EC1E4'%3E%3Crect x='0.0' y='260' width='34' height='300'/%3E%3Crect x='77.5' y='210' width='34' height='350'/%3E%3Crect x='155.0' y='160' width='34' height='400'/%3E%3Crect x='232.5' y='110' width='34' height='450'/%3E%3Crect x='310.0' y='60' width='34' height='500'/%3E%3Crect x='387.5' y='10' width='34' height='550'/%3E%3Crect x='465.0' y='60' width='34' height='500'/%3E%3Crect x='542.5' y='110' width='34' height='450'/%3E%3Crect x='620.0' y='160' width='34' height='400'/%3E%3Crect x='697.5' y='210' width='34' height='350'/%3E%3Crect x='775.0' y='260' width='34' height='300'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 929 680'%3E%3Crect x='-60' y='-60' width='929' height='680' rx='140' fill='%23141E36'/%3E%3Cg fill='%238EC1E4'%3E%3Crect x='0.0' y='260' width='34' height='300'/%3E%3Crect x='77.5' y='210' width='34' height='350'/%3E%3Crect x='155.0' y='160' width='34' height='400'/%3E%3Crect x='232.5' y='110' width='34' height='450'/%3E%3Crect x='310.0' y='60' width='34' height='500'/%3E%3Crect x='387.5' y='10' width='34' height='550'/%3E%3Crect x='465.0' y='60' width='34' height='500'/%3E%3Crect x='542.5' y='110' width='34' height='450'/%3E%3Crect x='620.0' y='160' width='34' height='400'/%3E%3Crect x='697.5' y='210' width='34' height='350'/%3E%3Crect x='775.0' y='260' width='34' height='300'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hiprobuild">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,6 +43,7 @@ label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:12p
 .nav.on{background:rgba(142,193,228,.13);color:#fff}
 .nav.on:before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--sky)}
 .nav .badge{margin-left:auto}
+#installBtn{color:var(--sky)}
 .ic{width:18px;height:18px;flex:none}.mnav .ic{width:21px;height:21px}
 .side .foot{margin-top:auto;font-size:12px;color:#8C97AE;padding:14px 10px 4px;border-top:1px solid rgba(255,255,255,.08)}
 .side .foot a{color:var(--sky);text-decoration:none}
@@ -107,10 +113,10 @@ tr.clickable:hover td{background:var(--sky-l)}tr.clickable td{cursor:pointer}
 .m-logo{display:none}
 @media(max-width:860px){.side{display:none}main{margin:0;padding:18px 14px 92px}.g4{grid-template-columns:1fr 1fr}.g2,.two{grid-template-columns:1fr}
 .top h1{font-size:24px}
-.m-logo{display:flex;align-items:center;gap:10px;margin:-18px -14px 16px;padding:14px 16px;background:var(--navy);color:#fff}
+.m-logo{display:flex;align-items:center;gap:10px;margin:-18px -14px 16px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:var(--navy);color:#fff}
 .m-logo svg{width:28px}.m-logo .wm{font-family:Barlow;font-weight:700;letter-spacing:1.2px;font-size:16px}
 #login{grid-template-columns:1fr}#login .hero{padding:32px 28px;min-height:auto}#login .hero .lg{margin-top:0}#login .hero svg{width:70px}#login .hero .wm{font-size:28px}#login .hero p,#login .hero .ft{display:none}
-.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:15;justify-content:space-around;padding:8px 0 12px;box-shadow:0 -6px 20px rgba(20,30,54,.15)}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:15;justify-content:space-around;padding:8px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(20,30,54,.15)}
 .mnav button{background:none;border:0;color:#AEB8CC;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.mnav button.on{color:var(--sky)}.mnav span{display:flex}
 .hide-m{display:none}.toast{bottom:86px}}
 </style>
@@ -147,6 +153,7 @@ tr.clickable:hover td{background:var(--sky-l)}tr.clickable td{cursor:pointer}
     <button class="nav" data-v="reports" onclick="go('reports')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Reports</button>
     <button class="nav" data-v="settings" onclick="go('settings')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg> Templates & rules</button>
     <button class="nav" data-v="import" onclick="go('import')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg> Import from Notion</button>
+    <button class="nav" id="installBtn" style="display:none" onclick="installApp()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg> Install app</button>
     <div class="foot"><span id="who"></span><br><a href="#" style="color:var(--sky)" onclick="logout();return false">Sign out</a></div>
   </aside>
   <main id="main"></main>
@@ -290,7 +297,7 @@ function go(v){S.view=v;document.querySelectorAll("[data-v]").forEach(b=>b.class
 function render(){
  const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
  const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more,import:importView}[S.view]||dash;
- $("#main").innerHTML=`<div class="m-logo"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD</div></div>`+(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
+ $("#main").innerHTML=`<div class="m-logo"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD</div></div>`+iosHint()+(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
  if(S.view==="pipe")bindDrag();
 }
 const topbar=(t,btns="")=>`<div class="top"><h1>${t}</h1>${btns}<button class="btn sky" onclick="newLead()">+ New lead</button></div>`;
@@ -662,6 +669,25 @@ function seed(){
  S.projects=[{id:uid(),lead_id:S.leads[4].id,name:"Sample: Aisha P. · Bathroom",stage:"In Progress",invoice_status:"Deposit Paid",created_at:t}];
  const r=localStorage.getItem("hpb_rules"),tp=localStorage.getItem("hpb_templates");if(r)S.rules={...DEFAULT_RULES,...JSON.parse(r)};if(tp)S.tpl={...DEFAULT_TPL,...JSON.parse(tp)};
  saveLocal();
+}
+
+
+/* ---------- installable app ---------- */
+let _prompt=null;
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();_prompt=e;if(!isStandalone())$("#installBtn").style.display="flex"});
+addEventListener("appinstalled",()=>{$("#installBtn").style.display="none";toast("Installed! Open Hiprobuild from your home screen or dock")});
+async function installApp(){
+ if(_prompt){_prompt.prompt();await _prompt.userChoice;_prompt=null;$("#installBtn").style.display="none";return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ alert(ios?"To install on iPhone: tap the Share button (square with arrow) in Safari, then 'Add to Home Screen'.":"To install: in Chrome, click the install icon at the right of the address bar. On a Mac in Safari: File > Add to Dock.");
+}
+function iosHint(){ // one-time tip for iPhone users in Safari
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(!ios||isStandalone())return"";
+ try{if(localStorage.getItem("hpb_ios_tip"))return""}catch(e){}
+ return `<div class="auto" id="iosTip">📲 <b>Install the app:</b> tap <b>Share</b> then <b>Add to Home Screen</b> to open Hiprobuild like an app. <a href="#" onclick="try{localStorage.setItem('hpb_ios_tip','1')}catch(e){};this.parentNode.remove();return false">Got it</a></div>`;
 }
 
 /* ---------- auth + start ---------- */
