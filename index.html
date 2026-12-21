@@ -4,126 +4,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiprobuild CRM</title>
-<meta name="theme-color" content="#0B2545">
+<meta name="theme-color" content="#141E36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 929 680'%3E%3Crect x='-60' y='-60' width='929' height='680' rx='140' fill='%23141E36'/%3E%3Cg fill='%238EC1E4'%3E%3Crect x='0.0' y='260' width='34' height='300'/%3E%3Crect x='77.5' y='210' width='34' height='350'/%3E%3Crect x='155.0' y='160' width='34' height='400'/%3E%3Crect x='232.5' y='110' width='34' height='450'/%3E%3Crect x='310.0' y='60' width='34' height='500'/%3E%3Crect x='387.5' y='10' width='34' height='550'/%3E%3Crect x='465.0' y='60' width='34' height='500'/%3E%3Crect x='542.5' y='110' width='34' height='450'/%3E%3Crect x='620.0' y='160' width='34' height='400'/%3E%3Crect x='697.5' y='210' width='34' height='350'/%3E%3Crect x='775.0' y='260' width='34' height='300'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 929 680'%3E%3Crect x='-60' y='-60' width='929' height='680' rx='140' fill='%23141E36'/%3E%3Cg fill='%238EC1E4'%3E%3Crect x='0.0' y='260' width='34' height='300'/%3E%3Crect x='77.5' y='210' width='34' height='350'/%3E%3Crect x='155.0' y='160' width='34' height='400'/%3E%3Crect x='232.5' y='110' width='34' height='450'/%3E%3Crect x='310.0' y='60' width='34' height='500'/%3E%3Crect x='387.5' y='10' width='34' height='550'/%3E%3Crect x='465.0' y='60' width='34' height='500'/%3E%3Crect x='542.5' y='110' width='34' height='450'/%3E%3Crect x='620.0' y='160' width='34' height='400'/%3E%3Crect x='697.5' y='210' width='34' height='350'/%3E%3Crect x='775.0' y='260' width='34' height='300'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#0B2545;--navy2:#13315C;--sky:#5BC0EB;--sky-l:#E6F6FD;--bg:#F4F7FB;--card:#fff;--line:#E2E8F0;--text:#1E293B;--muted:#64748B;--red:#DC2626;--amber:#D97706;--green:#16A34A;--r:12px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
-h1,h2,h3{font-family:Barlow,sans-serif;margin:0;color:var(--navy)}
+:root{--navy:#141E36;--navy2:#1C2A4A;--navy3:#26375E;--sky:#8EC1E4;--sky2:#B9DAF0;--sky-l:#EEF6FC;--bg:#F4F6F9;--card:#fff;--line:#E5E9F0;--text:#141E36;--muted:#6B7690;--red:#C2410C;--amber:#B45309;--green:#15803D;--r:14px;
+--sh:0 1px 2px rgba(20,30,54,.04),0 6px 20px rgba(20,30,54,.05)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Barlow,Inter,system-ui,sans-serif;margin:0;color:var(--navy);letter-spacing:.2px}
 button{font:inherit;cursor:pointer}
-input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px rgba(142,193,228,.35)}
 textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px}
-.btn{border:0;border-radius:8px;padding:9px 14px;font-weight:600;background:var(--navy);color:#fff}
-.btn.sky{background:var(--sky);color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.btn.wa{background:#25D366;color:#fff}.btn.red{background:#fff;color:var(--red);border:1px solid #FCA5A5}
-.btn.sm{padding:6px 10px;font-size:12px}
-/* layout */
+label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.6px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--navy);color:#fff;transition:transform .1s,box-shadow .15s,background .15s;box-shadow:0 1px 2px rgba(20,30,54,.15)}
+.btn:hover{background:var(--navy3)}.btn:active{transform:translateY(1px)}
+.btn.sky{background:var(--sky);color:var(--navy)}.btn.sky:hover{background:var(--sky2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}.btn.ghost:hover{border-color:var(--sky);background:var(--sky-l)}
+.btn.wa{background:#1FAF55;color:#fff}.btn.wa:hover{background:#18994a}
+.btn.red{background:#fff;color:var(--red);border:1px solid #F3C8B3;box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
 #app{display:none;min-height:100vh}
-.side{position:fixed;inset:0 auto 0 0;width:220px;background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
-.brand{font-family:Barlow;font-weight:700;font-size:20px;letter-spacing:.5px;padding:0 8px 18px}
-.brand small{display:block;font:500 11px Inter;color:var(--sky);letter-spacing:2px}
-.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#CBD5E1;background:none;border:0;text-align:left;width:100%}
-.nav.on,.nav:hover{background:var(--navy2);color:#fff}
+.side{position:fixed;inset:0 auto 0 0;width:236px;background:linear-gradient(180deg,#141E36 0%,#1A2848 100%);color:#fff;padding:24px 14px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 22px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand svg{width:34px;height:auto;flex:none}
+.brand .wm{font-family:Barlow;font-weight:700;font-size:17px;letter-spacing:1.2px;line-height:1}
+.brand .wm small{display:block;font:500 9px Inter;color:var(--sky);letter-spacing:3px;margin-top:5px}
+.nav{position:relative;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#AEB8CC;background:none;border:0;text-align:left;width:100%;font-weight:500;transition:.15s}
+.nav:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav.on{background:rgba(142,193,228,.13);color:#fff}
+.nav.on:before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--sky)}
 .nav .badge{margin-left:auto}
-.side .foot{margin-top:auto;font-size:12px;color:#94A3B8;padding:8px}
-main{margin-left:220px;padding:24px 28px 80px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.top h1{font-size:26px;margin-right:auto}
+.ic{width:18px;height:18px;flex:none}.mnav .ic{width:21px;height:21px}
+.side .foot{margin-top:auto;font-size:12px;color:#8C97AE;padding:14px 10px 4px;border-top:1px solid rgba(255,255,255,.08)}
+.side .foot a{color:var(--sky);text-decoration:none}
+main{margin-left:236px;padding:30px 36px 80px;max-width:1500px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:30px;margin-right:auto;font-weight:700}
+.top h1 small{display:block;font:500 13px Inter;color:var(--muted);letter-spacing:0;margin-top:4px}
 .badge{background:var(--red);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
 .badge.sky{background:var(--sky);color:var(--navy)}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.kpi .n{font:700 30px Barlow;color:var(--navy)}.kpi .l{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
-.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
-.card h3{font-size:17px;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}.row .grow{flex:1;min-width:0}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.kpi{position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;top:0;left:20px;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--sky)}
+.kpi .n{font:700 34px Barlow;color:var(--navy);margin-top:6px;line-height:1.1}.kpi .l{color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-top:6px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+.card h3{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid var(--line);border-radius:8px}
+.row:last-child{border-bottom:0}.row .grow{flex:1;min-width:0}
 .row .t{font-weight:600}.row .m{font-size:12px;color:var(--muted)}
-.clickable{cursor:pointer}.clickable:hover{background:var(--sky-l)}
-.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;background:#EEF2F7;color:var(--navy2);white-space:nowrap}
-.p-Hot{background:#FEE2E2;color:var(--red)}.p-Warm{background:#FEF3C7;color:var(--amber)}.p-Cold{background:#E0F2FE;color:#0369A1}
+.clickable{cursor:pointer;transition:background .12s}.clickable:hover{background:var(--sky-l)}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;background:#EEF1F6;color:var(--navy2);white-space:nowrap}
+.p-Hot{background:#FDECE4;color:var(--red)}.p-Warm{background:#FDF3E1;color:var(--amber)}.p-Cold{background:var(--sky-l);color:#2C5F86}
 .overdue{color:var(--red);font-weight:600}.today{color:var(--amber);font-weight:600}
-.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar .lab{width:120px;color:var(--muted)}
-.bar .trk{flex:1;background:#EEF2F7;border-radius:6px;height:14px;overflow:hidden}.bar .fill{height:100%;background:var(--sky);border-radius:6px}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.bar .lab{width:130px;color:var(--muted)}
+.bar .trk{flex:1;background:#EEF1F6;border-radius:6px;height:10px;overflow:hidden}.bar .fill{height:100%;background:linear-gradient(90deg,var(--navy2),var(--sky));border-radius:6px}
 .bar .v{width:28px;text-align:right;font-weight:600}
-/* board */
-.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
-.col{min-width:240px;max-width:240px;background:#E9EEF5;border-radius:var(--r);padding:10px}
-.col h4{margin:2px 4px 10px;font:700 14px Barlow;color:var(--navy);display:flex;justify-content:space-between}
-.col.drop{outline:2px dashed var(--sky)}
-.lc{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;border:1px solid var(--line);cursor:grab}
-.lc .t{font-weight:600;margin-bottom:4px}.lc .m{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
-th{background:#F8FAFC;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-tr.clickable td{cursor:pointer}
-.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.filters input,.filters select{width:auto;min-width:160px}
-/* drawer */
-.ov{position:fixed;inset:0;background:rgba(11,37,69,.45);display:none;z-index:20}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:.2s;overflow-y:auto;padding:22px}
-.drawer.open{transform:none}.ov.open{display:block}
-.drawer .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.drawer .hd h2{flex:1;font-size:22px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tl{border-left:2px solid var(--line);margin:10px 0 0 6px;padding-left:14px}
-.tl .it{position:relative;margin-bottom:12px}.tl .it:before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--sky)}
-.tl .it .m{font-size:11px;color:var(--muted)}
-.auto{background:var(--sky-l);border:1px solid #BDE6F8;border-radius:10px;padding:10px 12px;font-size:13px;margin:10px 0}
-.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:500;color:var(--text);font-size:14px}.chk input{width:auto}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tab{padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:#fff}.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tpl{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
-.tpl pre{white-space:pre-wrap;font:13px Inter;margin:8px 0;background:#F8FAFC;padding:10px;border-radius:8px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:40;display:none}
-.demo{background:#FEF3C7;color:#92400E;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:14px}
-/* login */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy),var(--navy2))}
-#login .box{background:#fff;border-radius:16px;padding:30px;width:min(380px,92%)}
-#login h1{font-size:26px}#login p{color:var(--muted);margin:4px 0 14px}
-.empty{color:var(--muted);text-align:center;padding:20px}
-/* mobile */
+.board{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{min-width:250px;max-width:250px;background:#EBEFF5;border-radius:var(--r);padding:12px}
+.col h4{margin:2px 4px 12px;font:700 13px Barlow;color:var(--navy);display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.8px}
+.col.drop{outline:2px dashed var(--sky);background:var(--sky-l)}
+.lc{background:#fff;border-radius:11px;padding:12px;margin-bottom:9px;border:1px solid var(--line);cursor:grab;box-shadow:0 1px 2px rgba(20,30,54,.04);transition:box-shadow .15s,transform .15s}
+.lc:hover{box-shadow:0 6px 16px rgba(20,30,54,.09);transform:translateY(-1px)}
+.lc .t{font-weight:600;margin-bottom:5px}.lc .m{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+tr:last-child td{border-bottom:0}
+th{background:#F8FAFC;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+tr.clickable:hover td{background:var(--sky-l)}tr.clickable td{cursor:pointer}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.filters input,.filters select{width:auto;min-width:180px}
+.ov{position:fixed;inset:0;background:rgba(20,30,54,.4);backdrop-filter:blur(2px);display:none;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:.25s cubic-bezier(.2,.8,.2,1);overflow-y:auto;padding:26px 28px;}
+.drawer.open{transform:none;box-shadow:-20px 0 50px rgba(20,30,54,.15)}.ov.open{display:block}
+.drawer .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.drawer .hd h2{flex:1;font-size:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tl{border-left:2px solid var(--line);margin:12px 0 0 6px;padding-left:16px}
+.tl .it{position:relative;margin-bottom:14px}.tl .it:before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--sky)}
+.tl .it .m{font-size:11px;color:var(--muted);margin-top:2px}
+.auto{background:var(--sky-l);border:1px solid #D3E8F6;border-radius:12px;padding:11px 14px;font-size:13px;margin:12px 0;color:var(--navy2)}
+.chk{display:flex;align-items:center;gap:8px;margin:9px 0;font-weight:500;color:var(--text);font-size:14px;text-transform:none;letter-spacing:0}.chk input{width:auto;accent-color:var(--navy)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:40;display:none;box-shadow:0 10px 30px rgba(20,30,54,.3);font-weight:500}
+.demo{background:#FDF3E1;color:#8A4B0B;padding:9px 14px;border-radius:10px;font-size:12px;margin-bottom:16px;border:1px solid #F5DDB5}
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;background:#fff}
+#login .hero{background:radial-gradient(120% 90% at 20% 10%,#24365C 0%,#141E36 60%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px;position:relative;overflow:hidden}
+#login .hero:after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(142,193,228,.22),transparent 70%)}
+#login .hero .lg{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:12vh;position:relative;z-index:1}
+#login .hero svg{width:120px}
+#login .hero .wm{font-family:Barlow;font-weight:700;font-size:40px;letter-spacing:3px;line-height:1}
+#login .hero .wm small{display:block;font:500 13px Inter;letter-spacing:7px;color:var(--sky);margin-top:10px}
+#login .hero p{color:#B6C1D6;max-width:380px;line-height:1.6;font-size:15px;position:relative;z-index:1}
+#login .hero .ft{font-size:12px;color:#7F8BA4;position:relative;z-index:1}
+#login .formside{display:flex;align-items:center;justify-content:center;padding:30px}
+#login .box{width:min(380px,100%)}
+#login h1{font-size:30px}#login .sub{color:var(--muted);margin:6px 0 22px}
+.empty{color:var(--muted);text-align:center;padding:22px}
 .mnav{display:none}
-@media(max-width:860px){.side{display:none}main{margin:0;padding:16px 14px 90px}.g4{grid-template-columns:1fr 1fr}.g2,.two{grid-template-columns:1fr}
-.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:15;justify-content:space-around;padding:6px 0 10px}
-.mnav button{background:none;border:0;color:#CBD5E1;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}.mnav button.on{color:var(--sky)}.mnav span{font-size:18px}
-.hide-m{display:none}.toast{bottom:84px}}
+.m-logo{display:none}
+@media(max-width:860px){.side{display:none}main{margin:0;padding:18px 14px 92px}.g4{grid-template-columns:1fr 1fr}.g2,.two{grid-template-columns:1fr}
+.top h1{font-size:24px}
+.m-logo{display:flex;align-items:center;gap:10px;margin:-18px -14px 16px;padding:14px 16px;background:var(--navy);color:#fff}
+.m-logo svg{width:28px}.m-logo .wm{font-family:Barlow;font-weight:700;letter-spacing:1.2px;font-size:16px}
+#login{grid-template-columns:1fr}#login .hero{padding:32px 28px;min-height:auto}#login .hero .lg{margin-top:0}#login .hero svg{width:70px}#login .hero .wm{font-size:28px}#login .hero p,#login .hero .ft{display:none}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:15;justify-content:space-around;padding:8px 0 12px;box-shadow:0 -6px 20px rgba(20,30,54,.15)}
+.mnav button{background:none;border:0;color:#AEB8CC;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.mnav button.on{color:var(--sky)}.mnav span{display:flex}
+.hide-m{display:none}.toast{bottom:86px}}
 </style>
 </head>
 <body>
 
 <div id="login">
-  <div class="box">
-    <h1>HIPROBUILD</h1>
-    <p>CRM · sign in to continue</p>
-    <label>Email</label><input id="lemail" type="email" autocomplete="username">
-    <label>Password</label><input id="lpass" type="password" autocomplete="current-password">
-    <div style="margin-top:16px"><button class="btn" style="width:100%" onclick="doLogin()">Sign in</button></div>
-    <p id="lerr" style="color:var(--red);font-size:13px"></p>
+  <div class="hero">
+    <div class="lg"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg>
+      <div class="wm">HIPROBUILD<small>CONTRACTS LTD</small></div>
+      <p>Leads, site visits, quotes and jobs in one place. Built for structural alterations, full refurbishments and traditional Edinburgh homes.</p>
+    </div>
+    <div class="ft">Hiprobuild Contracts Ltd · Edinburgh & the Lothians</div>
   </div>
+  <div class="formside"><div class="box">
+    <h1>Welcome back</h1>
+    <div class="sub">Sign in to the Hiprobuild CRM</div>
+    <label>Email</label><input id="lemail" type="email" autocomplete="username" placeholder="you@email.com">
+    <label>Password</label><input id="lpass" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div style="margin-top:20px"><button class="btn" style="width:100%;padding:12px" onclick="doLogin()">Sign in</button></div>
+    <p id="lerr" style="color:var(--red);font-size:13px"></p>
+  </div></div>
 </div>
 
 <div id="app">
   <aside class="side">
-    <div class="brand">HIPROBUILD<small>CONTRACTS CRM</small></div>
-    <button class="nav" data-v="dash" onclick="go('dash')">🏠 Dashboard</button>
-    <button class="nav" data-v="today" onclick="go('today')">🔔 Follow-ups <span class="badge" id="b-today"></span></button>
-    <button class="nav" data-v="pipe" onclick="go('pipe')">📊 Pipeline</button>
-    <button class="nav" data-v="leads" onclick="go('leads')">👥 All leads</button>
-    <button class="nav" data-v="jobs" onclick="go('jobs')">🏗️ Jobs & clients</button>
-    <button class="nav" data-v="contacts" onclick="go('contacts')">🤝 Partners & trades</button>
-    <button class="nav" data-v="reports" onclick="go('reports')">📈 Reports</button>
-    <button class="nav" data-v="settings" onclick="go('settings')">⚙️ Templates & rules</button>
+    <div class="brand"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD<small>CONTRACTS CRM</small></div></div>
+    <button class="nav" data-v="dash" onclick="go('dash')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</button>
+    <button class="nav" data-v="today" onclick="go('today')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Follow-ups <span class="badge" id="b-today"></span></button>
+    <button class="nav" data-v="pipe" onclick="go('pipe')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg> Pipeline</button>
+    <button class="nav" data-v="leads" onclick="go('leads')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg> All leads</button>
+    <button class="nav" data-v="jobs" onclick="go('jobs')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg> Jobs & clients</button>
+    <button class="nav" data-v="contacts" onclick="go('contacts')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><path d="M10 7H7a5 5 0 0 0 0 10h3M14 7h3a5 5 0 0 1 0 10h-3"/></svg> Partners & trades</button>
+    <button class="nav" data-v="reports" onclick="go('reports')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Reports</button>
+    <button class="nav" data-v="settings" onclick="go('settings')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg> Templates & rules</button>
+    <button class="nav" data-v="import" onclick="go('import')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg> Import from Notion</button>
     <div class="foot"><span id="who"></span><br><a href="#" style="color:var(--sky)" onclick="logout();return false">Sign out</a></div>
   </aside>
   <main id="main"></main>
   <nav class="mnav">
-    <button data-v="dash" onclick="go('dash')"><span>🏠</span>Home</button>
-    <button data-v="today" onclick="go('today')"><span>🔔</span>Follow-ups</button>
-    <button data-v="pipe" onclick="go('pipe')"><span>📊</span>Pipeline</button>
-    <button data-v="jobs" onclick="go('jobs')"><span>🏗️</span>Jobs</button>
-    <button data-v="more" onclick="go('more')"><span>☰</span>More</button>
+    <button data-v="dash" onclick="go('dash')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
+    <button data-v="today" onclick="go('today')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>Follow-ups</button>
+    <button data-v="pipe" onclick="go('pipe')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Pipeline</button>
+    <button data-v="jobs" onclick="go('jobs')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>Jobs</button>
+    <button data-v="more" onclick="go('more')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>More</button>
   </nav>
 </div>
 
@@ -148,7 +180,7 @@ const PROPS = ["Tenement flat","Period home","Modern house","Flat","Rental / lan
 const LOST = ["Price","Timing","Went with another contractor","No response","Project cancelled","Outside service area","Too small"];
 const JOB_STAGES = ["Booked","In Progress","Snagging","On Hold","Completed"];
 const INVOICE = ["Not Invoiced","Deposit Paid","Invoiced","Paid","Overdue"];
-const CATS = ["Referral partner","Architect / engineer","Property / letting","Main contractor","Trade / subcontractor","Supplier","Other"];
+const CATS = ["Referral partner","Architect / engineer","Property / letting","Main contractor","Contractor / agency","Trade / subcontractor","Supplier","Joinery Workshop","Recruitment / labour agency","Site contact","Possible client","Homeowner enquiry","Other"];
 
 /* ---------- AUTOMATION RULES (days until next follow-up) ---------- */
 const DEFAULT_RULES = {"New":0,"Contacted":2,"Site Visit Booked":1,"Quote in Progress":3,"Quote Sent":3,"Quote Sent (repeat chase)":7,"On Hold":30,"Review request after job completed":3};
@@ -257,8 +289,8 @@ async function copyMsg(id){const l=S.leads.find(x=>x.id===id);await navigator.cl
 function go(v){S.view=v;document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();window.scrollTo(0,0)}
 function render(){
  const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
- const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more}[S.view]||dash;
- $("#main").innerHTML=(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
+ const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more,import:importView}[S.view]||dash;
+ $("#main").innerHTML=`<div class="m-logo"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD</div></div>`+(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
  if(S.view==="pipe")bindDrag();
 }
 const topbar=(t,btns="")=>`<div class="top"><h1>${t}</h1>${btns}<button class="btn sky" onclick="newLead()">+ New lead</button></div>`;
@@ -278,7 +310,7 @@ function stats(days){
  const svc={};L.forEach(l=>(l.services||[]).forEach(s=>svc[s]=(svc[s]||0)+1));
  const lr={};lost.forEach(l=>{if(l.lost_reason)lr[l.lost_reason]=(lr[l.lost_reason]||0)+1});
  return {enq:L.length,visits:moved("Site Visit Booked"),quotes:moved("Quote Sent"),won:moved("Won"),lost:moved("Lost"),
-  winrate:won.length+lost.length?Math.round(won.length/(won.length+lost.length)*100):0,
+  winrate:won.length+lost.length?Math.round(won.length/(won.length+lost.length)*100):"–",
   pipeline:S.leads.filter(l=>OPEN.includes(l.status)).reduce((s,l)=>s+Number(l.est_value||0),0),
   open:S.leads.filter(l=>OPEN.includes(l.status)).length,src,svc,lr};
 }
@@ -288,7 +320,8 @@ function bars(obj){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);if(!e.leng
 function dash(){
  const s=stats(30),due=dueLeads(),rv=reviewDue();
  const hot=S.leads.filter(l=>OPEN.includes(l.status)&&l.priority==="Hot");
- return topbar("Dashboard")+`
+ const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+ return `<div class="top"><h1>${greet}<small>${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</small></h1><button class="btn sky" onclick="newLead()">+ New lead</button></div>`+`
  <div class="grid g4">
   <div class="card kpi"><div class="l">Enquiries (30 days)</div><div class="n">${s.enq}</div></div>
   <div class="card kpi"><div class="l">Site visits booked</div><div class="n">${s.visits}</div><div class="s">last 30 days</div></div>
@@ -296,13 +329,13 @@ function dash(){
   <div class="card kpi"><div class="l">Open pipeline</div><div class="n">${money(s.pipeline)||"£0"}</div><div class="s">${s.open} open leads</div></div>
  </div>
  <div class="grid g2" style="margin-top:14px">
-  <div class="card"><h3>🔔 To do today <span class="badge">${due.length+rv.length||""}</span></h3>
+  <div class="card"><h3>To do today <span class="badge">${due.length+rv.length||""}</span></h3>
    ${due.slice(0,8).map(l=>leadRow(l)).join("")}
    ${rv.map(p=>`<div class="row clickable" onclick="openJob('${p.id}')"><div class="grow"><div class="t">⭐ Ask for a review</div><div class="m">${esc(p.name)}</div></div></div>`).join("")}
    ${!due.length&&!rv.length?`<div class="empty">All caught up ✨</div>`:""}
    ${due.length>8?`<div style="margin-top:8px"><button class="btn ghost sm" onclick="go('today')">See all ${due.length}</button></div>`:""}
   </div>
-  <div class="card"><h3>🔥 Hot leads</h3>${hot.map(l=>leadRow(l)).join("")||`<div class="empty">No hot leads. Mark a lead as Hot to pin it here.</div>`}</div>
+  <div class="card"><h3>Hot leads</h3>${hot.map(l=>leadRow(l)).join("")||`<div class="empty">No hot leads. Mark a lead as Hot to pin it here.</div>`}</div>
   <div class="card"><h3>Where enquiries come from</h3>${bars(s.src)}</div>
   <div class="card"><h3>Services asked for</h3>${bars(s.svc)}</div>
  </div>`;
@@ -315,8 +348,8 @@ function today(){
   ${l.phone?`<button class="btn wa sm" onclick="sendWA('${l.id}')">WhatsApp</button>`:""}
   ${l.email?`<button class="btn ghost sm" onclick="sendEmail('${l.id}')">Email</button>`:""}
   <button class="btn ghost sm" onclick="snooze('${l.id}')">+2 days</button></div>`).join("")||`<div class="empty">Nothing due. Nice one ✨</div>`}</div>
- ${rv.length?`<div class="card" style="margin-top:14px"><h3>⭐ Review requests due</h3>${rv.map(p=>`<div class="row clickable" onclick="openJob('${p.id}')"><div class="grow"><div class="t">${esc(p.name)}</div><div class="m">Completed ${fmt(p.completed_date)}</div></div><button class="btn sm">Open</button></div>`).join("")}</div>`:""}
- ${st.length?`<div class="card" style="margin-top:14px"><h3>💤 Chased 3+ times</h3><div class="m" style="margin-bottom:6px">Consider moving these to On Hold so they get a 30-day check-in instead.</div>${st.map(l=>`<div class="row"><div class="grow clickable" onclick="openLead('${l.id}')"><div class="t">${esc(l.name)}</div><div class="m">${l.chase_count} chases since ${fmt(l.quote_sent_on)}</div></div><button class="btn ghost sm" onclick="quickStage('${l.id}','On Hold')">Move to On Hold</button></div>`).join("")}</div>`:""}`;
+ ${rv.length?`<div class="card" style="margin-top:14px"><h3>Review requests due</h3>${rv.map(p=>`<div class="row clickable" onclick="openJob('${p.id}')"><div class="grow"><div class="t">${esc(p.name)}</div><div class="m">Completed ${fmt(p.completed_date)}</div></div><button class="btn sm">Open</button></div>`).join("")}</div>`:""}
+ ${st.length?`<div class="card" style="margin-top:14px"><h3>Chased 3+ times</h3><div class="m" style="margin-bottom:6px">Consider moving these to On Hold so they get a 30-day check-in instead.</div>${st.map(l=>`<div class="row"><div class="grow clickable" onclick="openLead('${l.id}')"><div class="t">${esc(l.name)}</div><div class="m">${l.chase_count} chases since ${fmt(l.quote_sent_on)}</div></div><button class="btn ghost sm" onclick="quickStage('${l.id}','On Hold')">Move to On Hold</button></div>`).join("")}</div>`:""}`;
 }
 async function snooze(id){const l=S.leads.find(x=>x.id===id);await save("leads",{...l,next_follow_up:addDays(2)});toast("Snoozed 2 days");render()}
 async function quickStage(id,st){const l=S.leads.find(x=>x.id===id);await setStage(l,st);render()}
@@ -366,9 +399,12 @@ function jobs(){
  ${done.map(p=>`<tr class="clickable" onclick="openJob('${p.id}')"><td><b>${esc(p.name)}</b></td><td class="hide-m">${fmt(p.completed_date)}</td><td>${tick(p.photo_permission)}</td><td>${tick(p.review_requested)}</td><td>${tick(p.review_received)}</td><td class="hide-m">${tick(p.case_study)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">Completed jobs show here</td></tr>`}</table>`;
 }
 function contacts(){
- const C=[...S.contacts].sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ const q=(S.cq||"").toLowerCase(),cat=S.ccat||"";
+ const C=[...S.contacts].filter(c=>(!q||[c.name,c.phone,c.email,c.trades,c.notes].join(" ").toLowerCase().includes(q))&&(!cat||c.category===cat)).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+ const filt=`<div class="filters"><input placeholder="Search name, trade, phone..." value="${esc(S.cq||"")}" oninput="S.cq=this.value;render();setTimeout(()=>{const i=document.querySelector('.filters input');i.focus();i.setSelectionRange(i.value.length,i.value.length)})">
+ <select onchange="S.ccat=this.value;render()"><option value="">All types (${S.contacts.length})</option>${CATS.map(c=>`<option ${cat===c?"selected":""}>${c}</option>`).join("")}</select></div>`;
  const refs=id=>S.leads.filter(l=>l.referred_by===id);
- return topbar("Partners & trades",`<button class="btn ghost" onclick="openContact()">+ New contact</button>`)+`
+ return topbar("Partners & trades",`<button class="btn ghost" onclick="go('import')">📥 Import</button><button class="btn ghost" onclick="openContact()">+ New contact</button>`)+filt+`
  <table><tr><th>Name</th><th>Type</th><th class="hide-m">Trade / notes</th><th>Rating</th><th>Leads sent</th><th class="hide-m">Last contact</th></tr>
  ${C.map(c=>`<tr class="clickable" onclick="openContact('${c.id}')"><td><b>${esc(c.name)}</b><div style="font-size:12px;color:var(--muted)">${esc(c.phone||"")}</div></td><td><span class="pill">${esc(c.category||"")}</span></td>
   <td class="hide-m">${esc(c.trades||"")}</td><td>${esc(c.rating||"")}</td><td>${refs(c.id).length||""}</td><td class="hide-m">${fmt(c.last_contact)}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">Add referral partners, architects, trades and suppliers</td></tr>`}</table>`;
@@ -404,16 +440,89 @@ Follow-ups due now: ${dueLeads().length}`;
 async function copyReport(d){await navigator.clipboard.writeText(reportText(d));toast("Report copied. Paste it into WhatsApp or email.")}
 function settings(){
  return topbar("Templates & rules")+`<div class="grid g2">
- <div class="card"><h3>⏰ Follow-up rules</h3><div class="m" style="color:var(--muted);margin-bottom:8px">Days until the next follow-up when a lead moves into each stage or after you contact them.</div>
+ <div class="card"><h3>Follow-up rules</h3><div class="m" style="color:var(--muted);margin-bottom:8px">Days until the next follow-up when a lead moves into each stage or after you contact them.</div>
   ${Object.keys(DEFAULT_RULES).map(k=>`<label>${k}</label><input type="number" min="0" data-rule="${esc(k)}" value="${S.rules[k]}">`).join("")}
   <div style="margin-top:12px"><button class="btn" onclick="saveRules()">Save rules</button></div></div>
- <div class="card"><h3>💬 Message templates</h3><div class="m" style="color:var(--muted);margin-bottom:8px">Use {first} for first name and {service} for the service. The contact signature is added automatically.</div>
+ <div class="card"><h3>Message templates</h3><div class="m" style="color:var(--muted);margin-bottom:8px">Use {first} for first name and {service} for the service. The contact signature is added automatically.</div>
   ${Object.keys(DEFAULT_TPL).map(k=>`<label>${k}</label><textarea data-tpl="${esc(k)}">${esc(S.tpl[k])}</textarea>`).join("")}
   <div style="margin-top:12px"><button class="btn" onclick="saveTpl()">Save templates</button></div></div></div>`;
 }
 async function saveRules(){document.querySelectorAll("[data-rule]").forEach(i=>S.rules[i.dataset.rule]=Number(i.value));await saveSetting("rules",S.rules);toast("Rules saved")}
 async function saveTpl(){document.querySelectorAll("[data-tpl]").forEach(i=>S.tpl[i.dataset.tpl]=i.value);await saveSetting("templates",S.tpl);toast("Templates saved")}
-function more(){return `<div class="top"><h1>More</h1></div><div class="card">${[["leads","👥 All leads"],["contacts","🤝 Partners & trades"],["reports","📈 Reports"],["settings","⚙️ Templates & rules"]].map(([v,t])=>`<div class="row clickable" onclick="go('${v}')"><div class="grow t">${t}</div>›</div>`).join("")}<div class="row clickable" onclick="logout()"><div class="grow t">Sign out</div></div></div>`}
+/* ---------- IMPORT FROM NOTION (CSV export) ---------- */
+function importView(){
+ const box=(k,t,d)=>`<div class="card" style="margin-bottom:12px"><h3>${t}</h3><div style="color:var(--muted);font-size:13px;margin-bottom:8px">${d}</div><input type="file" accept=".csv" id="imp-${k}"></div>`;
+ return topbar("Import from Notion")+`<div class="auto">In Notion, open each database, click <b>•••</b> (top right) > <b>Export</b> > <b>Markdown & CSV</b>, then unzip it. Upload the CSV files below (use the one ending in <b>_all.csv</b> if you see two). Duplicates are skipped, and contacts marked "Remove" are left out.</div>
+ ${box("contacts","1. 📇 Business Contacts","Partners, trades, suppliers, agencies")}
+ ${box("leads","2. Lead Tracker","Enquiries and their pipeline stage")}
+ ${box("projects","3. Project Records","Won jobs and aftercare")}
+ <button class="btn" onclick="runImport()">Import</button><div id="imp-log" style="margin-top:12px;font-size:13px;white-space:pre-line"></div>`;
+}
+function parseCSV(txt){
+ txt=txt.replace(/^\uFEFF/,"");const rows=[];let row=[],cur="",q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c==='"')q=true;else if(c===","){row.push(cur);cur=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(cur);rows.push(row);row=[];cur=""}
+  else cur+=c}
+ if(cur||row.length){row.push(cur);rows.push(row)}
+ const h=(rows.shift()||[]).map(x=>x.trim());
+ return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])));
+}
+const pick=(r,...keys)=>{for(const k of keys){const f=Object.keys(r).find(x=>x.toLowerCase()===k.toLowerCase());if(f&&r[f])return r[f]}return ""};
+const cleanRel=s=>s.replace(/\s*\(https?:\/\/[^)]*\)/g,"").replace(/\\\|/g,"|").trim();
+const relList=s=>s?cleanRel(s).split(/,\s*(?![^()]*\))/).map(x=>x.trim()).filter(Boolean):[];
+const toDate=s=>{if(!s)return null;const d=new Date(s.split(" → ")[0]);if(isNaN(d))return null;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const toNum=s=>{const n=String(s||"").replace(/[^\d.]/g,"");return n?Number(n):null};
+const yes=s=>/^(yes|true|__yes__)$/i.test(s||"");
+const split=s=>s?s.split(/,\s*/).map(x=>x.trim()).filter(Boolean):[];
+async function readFile(id){const f=$("#"+id).files[0];return f?parseCSV(await f.text()):null}
+async function bulk(table,rows){
+ if(!rows.length)return 0;
+ if(DEMO){S[table].push(...rows);saveLocal();return rows.length}
+ let n=0;for(let i=0;i<rows.length;i+=100){const chunk=rows.slice(i,i+100);const {error}=await sb.from(table).insert(chunk);
+  if(error){$("#imp-log").textContent+=`\n⚠️ ${table}: ${error.message}`;continue}S[table].push(...chunk);n+=chunk.length}
+ return n;
+}
+async function runImport(){
+ const log=$("#imp-log");log.textContent="Importing...";const now=new Date().toISOString();
+ const key=s=>(s||"").toLowerCase().replace(/\s+/g," ").trim();
+ // contacts
+ const C=await readFile("imp-contacts");let nc=0,nl=0,np=0;
+ if(C){const have=new Set(S.contacts.map(c=>key(c.name)));
+  const rows=C.filter(r=>pick(r,"Name")&&pick(r,"Status")!=="Remove"&&!have.has(key(cleanRel(pick(r,"Name"))))).map(r=>{const name=cleanRel(pick(r,"Name"));have.add(key(name));
+   const cat=pick(r,"Category");return {id:uid(),created_at:now,name,category:CATS.includes(cat)?cat:(cat||"Other"),rating:pick(r,"Rating")||null,phone:pick(r,"Phone"),email:pick(r,"Email"),
+   trades:pick(r,"Trade"),last_contact:toDate(pick(r,"Last Contact")),notes:[pick(r,"Notes").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"),pick(r,"Address")?"Address: "+pick(r,"Address"):""].filter(Boolean).join("\n")}});
+  nc=await bulk("contacts",rows)}
+ // leads
+ const L=await readFile("imp-leads");
+ if(L){const have=new Set(S.leads.map(l=>key(l.name)+"|"+(l.phone||"").replace(/\D/g,"")));
+  const cByName=Object.fromEntries(S.contacts.map(c=>[key(c.name),c.id]));
+  const rows=L.filter(r=>pick(r,"Lead Name","Name")).map(r=>{const name=cleanRel(pick(r,"Lead Name","Name")),phone=pick(r,"Phone");const k=key(name)+"|"+phone.replace(/\D/g,"");if(have.has(k))return null;have.add(k);
+   let status=pick(r,"Status")||"New";if(!STAGES.includes(status))status="New";
+   const ref=relList(pick(r,"Referred By"))[0];let nf=toDate(pick(r,"Next Follow-up"));if(OPEN.includes(status)&&!nf)nf=todayISO();if(!OPEN.includes(status))nf=null;
+   const recv=toDate(pick(r,"Date Received"));
+   return {id:uid(),created_at:recv?recv+"T12:00:00Z":now,name,phone,email:pick(r,"Email"),location:pick(r,"Location"),source:SOURCES.includes(pick(r,"Source"))?pick(r,"Source"):"Other",
+    services:split(pick(r,"Job Type")),status,priority:["Hot","Warm","Cold"].includes(pick(r,"Priority"))?pick(r,"Priority"):null,property_type:pick(r,"Property Type")||null,
+    est_value:toNum(pick(r,"Est. Value (£)","Est. Value")),next_follow_up:nf,last_contact:toDate(pick(r,"Last Contact")),chase_count:0,lost_reason:pick(r,"Lost Reason")||null,
+    referred_by:ref&&cByName[key(ref)]||null,notes:pick(r,"Notes")}}).filter(Boolean);
+  nl=await bulk("leads",rows);
+  await bulk("activities",rows.map(l=>({id:uid(),lead_id:l.id,type:"created",text:"Imported from Notion",created_at:now,created_by:S.user})))}
+ // projects
+ const P=await readFile("imp-projects");
+ if(P){const have=new Set(S.projects.map(p=>key(p.name)));const lByName=Object.fromEntries(S.leads.map(l=>[key(l.name),l.id]));const cByName=Object.fromEntries(S.contacts.map(c=>[key(c.name),c.id]));
+  const rows=P.filter(r=>pick(r,"Project","Name")).map(r=>{const name=cleanRel(pick(r,"Project","Name"));if(have.has(key(name)))return null;have.add(key(name));
+   const st=pick(r,"Stage");const client=relList(pick(r,"Client"))[0];
+   return {id:uid(),created_at:now,name,lead_id:client&&lByName[key(client)]||null,address:pick(r,"Address"),services:split(pick(r,"Job Type")),stage:JOB_STAGES.includes(st)?st:"Booked",
+    start_date:toDate(pick(r,"Start Date")),target_finish:toDate(pick(r,"Target Finish")),completed_date:toDate(pick(r,"Completed Date")),contract_value:toNum(pick(r,"Contract Value (£)","Contract Value")),
+    invoice_status:INVOICE.includes(pick(r,"Invoice Status"))?pick(r,"Invoice Status"):"Not Invoiced",welcome_packet:yes(pick(r,"Welcome Packet Sent")),photo_permission:yes(pick(r,"Photo Permission")),
+    photos_posted:yes(pick(r,"Photos Posted")),review_requested:yes(pick(r,"Review Requested")),review_received:yes(pick(r,"Review Received")),case_study:yes(pick(r,"Case Study Ready")),
+    trades_used:relList(pick(r,"Trades Used")).map(n=>cByName[key(n)]).filter(Boolean),notes:pick(r,"Notes")}}).filter(Boolean);
+  np=await bulk("projects",rows)}
+ if(!C&&!L&&!P){log.textContent="Choose at least one CSV file first.";return}
+ log.textContent+=`\n✅ Done! Added ${nc} contacts, ${nl} leads, ${np} jobs. Duplicates were skipped.`;toast("Import finished");
+}
+function more(){return `<div class="top"><h1>More</h1></div><div class="card">${[["leads","All leads"],["contacts","Partners & trades"],["reports","Reports"],["settings","Templates & rules"],["import","Import from Notion"]].map(([v,t])=>`<div class="row clickable" onclick="go('${v}')"><div class="grow t">${t}</div>›</div>`).join("")}<div class="row clickable" onclick="logout()"><div class="grow t">Sign out</div></div></div>`}
 
 /* ---------- drawers ---------- */
 function openDrawer(h){$("#drawer").innerHTML=h;$("#drawer").classList.add("open");$("#ov").classList.add("open")}
@@ -569,7 +678,7 @@ async function start(user){
   sb.channel("crm").on("postgres_changes",{event:"*",schema:"public"},async p=>{
    const tb=p.table;if(!S[tb])return;
    if(p.eventType==="DELETE")S[tb]=S[tb].filter(x=>x.id!==p.old.id);
-   else{const i=S[tb].findIndex(x=>x.id===p.new.id);if(i>=0)S[tb][i]=p.new;else{S[tb].push(p.new);if(tb==="leads"&&p.eventType==="INSERT")toast("📥 New enquiry: "+p.new.name)}}
+   else{const i=S[tb].findIndex(x=>x.id===p.new.id);if(i>=0)S[tb][i]=p.new;else{S[tb].push(p.new);if(tb==="leads"&&p.eventType==="INSERT")toast("New enquiry: "+p.new.name)}}
    if(!$("#drawer").classList.contains("open"))render();
   }).subscribe();
  }
