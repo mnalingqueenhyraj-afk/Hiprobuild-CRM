@@ -283,12 +283,18 @@ function stale(l){ // quote out > 21 days w/ 3+ chases -> suggest On Hold
 }
 
 /* ---------- templates ---------- */
+const SEND_FROM="hiprobuild@gmail.com"; // emails open in this Gmail account
+function openEmail(to,subject,body){
+ const u=`https://mail.google.com/mail/?authuser=${encodeURIComponent(SEND_FROM)}&view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ window.open(u,"_blank");
+}
+
 function fill(t,lead){return (t||"").replace(/{first}/g,first(lead.name)).replace(/{name}/g,lead.name||"").replace(/{service}/g,((lead.services||[])[0]||"project").toLowerCase())+SIGN}
 function tplFor(lead){return fill(S.tpl[lead.status]||S.tpl["Contacted"],lead)}
 async function sendWA(id,key){const l=S.leads.find(x=>x.id===id);if(!l.phone)return toast("No phone number");
  const msg=key?fill(S.tpl[key],l):tplFor(l);window.open(`https://wa.me/${waNum(l.phone)}?text=${encodeURIComponent(msg)}`,"_blank");await touched(l,"WhatsApp sent ("+(key||l.status)+")");render();openLead(id)}
 async function sendEmail(id,key){const l=S.leads.find(x=>x.id===id);if(!l.email)return toast("No email address");
- const msg=key?fill(S.tpl[key],l):tplFor(l);location.href=`mailto:${l.email}?subject=${encodeURIComponent("Your enquiry with Hiprobuild Contracts")}&body=${encodeURIComponent(msg)}`;await touched(l,"Email sent ("+(key||l.status)+")");render();openLead(id)}
+ const msg=key?fill(S.tpl[key],l):tplFor(l);openEmail(l.email,"Your enquiry with Hiprobuild Contracts",msg);await touched(l,"Email sent ("+(key||l.status)+")");render();openLead(id)}
 async function logCall(id){const l=S.leads.find(x=>x.id===id);const n=prompt("Call notes (optional):","");if(n===null)return;await touched(l,"Call"+(n?": "+n:""));render();openLead(id)}
 async function copyMsg(id){const l=S.leads.find(x=>x.id===id);await navigator.clipboard.writeText(tplFor(l));toast("Message copied")}
 
@@ -625,7 +631,7 @@ async function saveJob(id){
 }
 async function delJob(id){if(!confirm("Delete this job?"))return;await del("projects",id);closeDrawer();render()}
 async function reviewAsk(id,how){const p=S.projects.find(x=>x.id===id),l=S.leads.find(x=>x.id===p.lead_id);const msg=fill(S.tpl.Review,l);
- if(how==="wa")window.open(`https://wa.me/${waNum(l.phone)}?text=${encodeURIComponent(msg)}`,"_blank");else location.href=`mailto:${l.email}?subject=${encodeURIComponent("Thank you from Hiprobuild")}&body=${encodeURIComponent(msg)}`;
+ if(how==="wa")window.open(`https://wa.me/${waNum(l.phone)}?text=${encodeURIComponent(msg)}`,"_blank");else openEmail(l.email,"Thank you from Hiprobuild",msg);
  await save("projects",{...p,review_requested:true});await log(l.id,"contact","Review requested");render();openJob(id)}
 async function welcome(id){const p=S.projects.find(x=>x.id===id),l=S.leads.find(x=>x.id===p.lead_id);
  window.open(`https://wa.me/${waNum(l.phone)}?text=${encodeURIComponent(fill(S.tpl.Won,l))}`,"_blank");await log(l.id,"contact","Welcome message sent");openJob(id)}
