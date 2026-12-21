@@ -52,6 +52,7 @@ main{margin-left:236px;padding:30px 36px 80px;max-width:1500px}
 .top h1{font-size:30px;margin-right:auto;font-weight:700}
 .top h1 small{display:block;font:500 13px Inter;color:var(--muted);letter-spacing:0;margin-top:4px}
 .badge{background:var(--red);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
+.badge:empty{display:none}
 .badge.sky{background:var(--sky);color:var(--navy)}
 .grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
@@ -146,6 +147,7 @@ tr.clickable:hover td{background:var(--sky-l)}tr.clickable td{cursor:pointer}
     <div class="brand"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD<small>CONTRACTS CRM</small></div></div>
     <button class="nav" data-v="dash" onclick="go('dash')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Dashboard</button>
     <button class="nav" data-v="today" onclick="go('today')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Follow-ups <span class="badge" id="b-today"></span></button>
+    <button class="nav" data-v="inbox" onclick="go('inbox')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg> Email leads <span class="badge sky" id="b-inbox"></span></button>
     <button class="nav" data-v="pipe" onclick="go('pipe')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg> Pipeline</button>
     <button class="nav" data-v="leads" onclick="go('leads')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 3.5a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg> All leads</button>
     <button class="nav" data-v="jobs" onclick="go('jobs')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg> Jobs & clients</button>
@@ -182,7 +184,7 @@ const sb = DEMO ? null : supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const STAGES = ["New","Contacted","Site Visit Booked","Quote in Progress","Quote Sent","On Hold","Won","Lost"];
 const OPEN = STAGES.slice(0,6);
 const SERVICES = ["Structural Alterations","Open-Plan Kitchen","Full Refurbishment","Traditional / Period Property","Kitchen","Bathroom","Sash & Case Windows","Joinery","Insulation","Extension","Other"];
-const SOURCES = ["Website","Facebook","Instagram","Google","Trusted Trader","Referral","Phone Call","Office Line","WhatsApp","Cold Call","Email Campaign","Other"];
+const SOURCES = ["Website","Email","Facebook","Instagram","Google","Trusted Trader","Referral","Phone Call","Office Line","WhatsApp","Cold Call","Email Campaign","Other"];
 const PROPS = ["Tenement flat","Period home","Modern house","Flat","Rental / landlord","Commercial"];
 const LOST = ["Price","Timing","Went with another contractor","No response","Project cancelled","Outside service area","Too small"];
 const JOB_STAGES = ["Booked","In Progress","Snagging","On Hold","Completed"];
@@ -205,7 +207,7 @@ const DEFAULT_TPL = {
  "Review":"Hi {first}, thank you for trusting Hiprobuild with your project. If you're happy with the work, we'd really appreciate a quick Google review. It helps other Edinburgh homeowners find us:\n[Google review link]"
 };
 
-let S = {leads:[],activities:[],projects:[],contacts:[],user:null,view:"dash",filter:{q:"",st:"",src:""},rules:{...DEFAULT_RULES},tpl:{...DEFAULT_TPL}};
+let S = {leads:[],activities:[],projects:[],contacts:[],emails:[],etab:"New",user:null,view:"dash",filter:{q:"",st:"",src:""},rules:{...DEFAULT_RULES},tpl:{...DEFAULT_TPL}};
 
 /* ---------- helpers ---------- */
 const $ = s=>document.querySelector(s);
@@ -223,10 +225,11 @@ function waNum(p){let n=(p||"").replace(/[^\d+]/g,"");if(n.startsWith("+"))n=n.s
 
 /* ---------- data layer (Supabase or demo) ---------- */
 const LS="hpb_crm_demo_v1";
-function saveLocal(){if(DEMO)localStorage.setItem(LS,JSON.stringify({leads:S.leads,activities:S.activities,projects:S.projects,contacts:S.contacts}))}
+function saveLocal(){if(DEMO)localStorage.setItem(LS,JSON.stringify({leads:S.leads,activities:S.activities,projects:S.projects,contacts:S.contacts,emails:S.emails}))}
 async function loadAll(){
- if(DEMO){const raw=localStorage.getItem(LS);if(raw)Object.assign(S,JSON.parse(raw));else seed();return}
+ if(DEMO){const raw=localStorage.getItem(LS);if(raw)Object.assign(S,JSON.parse(raw));else seed();S.emails=S.emails||[];return}
  const [l,a,p,c,st]=await Promise.all(["leads","activities","projects","contacts","settings"].map(t=>sb.from(t).select("*")));
+ const em=await sb.from("emails").select("*").order("received_at",{ascending:false}).limit(500);S.emails=em.data||[];
  for(const r of [l,a,p,c])if(r.error)toast("Load error: "+r.error.message);
  S.leads=l.data||[];S.activities=a.data||[];S.projects=p.data||[];S.contacts=c.data||[];
  (st.data||[]).forEach(r=>{if(r.key==="rules")S.rules={...DEFAULT_RULES,...r.value};if(r.key==="templates")S.tpl={...DEFAULT_TPL,...r.value}});
@@ -301,8 +304,8 @@ async function copyMsg(id){const l=S.leads.find(x=>x.id===id);await navigator.cl
 /* ---------- navigation ---------- */
 function go(v){S.view=v;document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();window.scrollTo(0,0)}
 function render(){
- const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
- const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more,import:importView}[S.view]||dash;
+ const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";const ni=S.emails.filter(e=>e.status==="New").length;$("#b-inbox").textContent=ni||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
+ const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more,import:importView,inbox}[S.view]||dash;
  $("#main").innerHTML=`<div class="m-logo"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD</div></div>`+iosHint()+(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
  if(S.view==="pipe")bindDrag();
 }
@@ -338,7 +341,7 @@ function dash(){
  <div class="grid g4">
   <div class="card kpi"><div class="l">Enquiries (30 days)</div><div class="n">${s.enq}</div></div>
   <div class="card kpi"><div class="l">Site visits booked</div><div class="n">${s.visits}</div><div class="s">last 30 days</div></div>
-  <div class="card kpi"><div class="l">Quotes sent</div><div class="n">${s.quotes}</div><div class="s">${s.won} won · win rate ${s.winrate}%</div></div>
+  <div class="card kpi"><div class="l">Quotes sent</div><div class="n">${s.quotes}</div><div class="s">${s.won} won · win rate ${s.winrate}${s.winrate==="–"?"":"%"}</div></div>
   <div class="card kpi"><div class="l">Open pipeline</div><div class="n">${money(s.pipeline)||"£0"}</div><div class="s">${s.open} open leads</div></div>
  </div>
  <div class="grid g2" style="margin-top:14px">
@@ -348,6 +351,7 @@ function dash(){
    ${!due.length&&!rv.length?`<div class="empty">All caught up ✨</div>`:""}
    ${due.length>8?`<div style="margin-top:8px"><button class="btn ghost sm" onclick="go('today')">See all ${due.length}</button></div>`:""}
   </div>
+  ${S.emails.some(e=>e.status==="New")?`<div class="card"><h3>New enquiry emails <span class="badge sky">${S.emails.filter(e=>e.status==="New").length}</span></h3>${S.emails.filter(e=>e.status==="New").slice(0,5).map(e=>`<div class="row clickable" onclick="go('inbox')"><div class="grow"><div class="t">${esc(e.from_name||e.from_email)}</div><div class="m">${esc(e.subject||"")}</div></div><div class="m">${ago(e.received_at)}</div></div>`).join("")}</div>`:""}
   <div class="card"><h3>Hot leads</h3>${hot.map(l=>leadRow(l)).join("")||`<div class="empty">No hot leads. Mark a lead as Hot to pin it here.</div>`}</div>
   <div class="card"><h3>Where enquiries come from</h3>${bars(s.src)}</div>
   <div class="card"><h3>Services asked for</h3>${bars(s.svc)}</div>
@@ -443,7 +447,7 @@ function reportText(days){
 📄 Quotes sent: ${s.quotes}
 ✅ Jobs won: ${s.won}
 ❌ Lost: ${s.lost}
-📊 Win rate (all time): ${s.winrate}%
+📊 Win rate (all time): ${s.winrate}${s.winrate==="–"?"":"%"}
 💼 Open pipeline: ${s.open} leads${s.pipeline?", est. "+money(s.pipeline):""}
 
 Top sources: ${top3(s.src)}
@@ -462,6 +466,40 @@ function settings(){
 }
 async function saveRules(){document.querySelectorAll("[data-rule]").forEach(i=>S.rules[i.dataset.rule]=Number(i.value));await saveSetting("rules",S.rules);toast("Rules saved")}
 async function saveTpl(){document.querySelectorAll("[data-tpl]").forEach(i=>S.tpl[i.dataset.tpl]=i.value);await saveSetting("templates",S.tpl);toast("Templates saved")}
+
+/* ---------- EMAIL LEADS (synced from Gmail) ---------- */
+function gmailLink(e){return `https://mail.google.com/mail/?authuser=${encodeURIComponent(SEND_FROM)}#all/${e.thread_id}`}
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);if(m<60)return m+"m ago";if(m<1440)return Math.round(m/60)+"h ago";return new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+function inbox(){
+ const tabs=[["New","To check"],["Lead","From leads"],["Done","Checked"],["Ignored","Not leads"]];
+ const L=S.emails.filter(e=>e.status===S.etab).sort((a,b)=>(b.received_at||"").localeCompare(a.received_at||""));
+ const nameOf=id=>{const l=S.leads.find(x=>x.id===id);return l?l.name:""};
+ return topbar("Email leads")+`<div class="auto">Enquiry emails sent to <b>${SEND_FROM}</b> appear here automatically. Sales pitches, newsletters and personal emails are filtered out. Check each one, then tap <b>Make lead</b> or <b>Not a lead</b>.</div>
+ <div class="filters">${tabs.map(([k,t])=>`<button class="btn ${S.etab===k?"":"ghost"} sm" onclick="S.etab='${k}';render()">${t} (${S.emails.filter(e=>e.status===k).length})</button>`).join("")}</div>
+ <div class="card">${L.map(e=>`<div class="row" style="align-items:flex-start">
+  <div class="grow"><div class="t">${esc(e.from_name||e.from_email)} <span class="m" style="font-weight:400">${esc(e.from_email||"")}</span></div>
+   <div style="font-weight:600;margin-top:3px">${esc(e.subject||"(no subject)")}</div>
+   <div class="m" style="margin-top:3px;white-space:pre-line;max-height:60px;overflow:hidden">${esc((e.snippet||"").slice(0,240))}</div>
+   <div class="m" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${e.reason?`<span class="pill">${esc(e.reason)}</span>`:""}${e.lead_id?`<span class="pill p-Cold" style="cursor:pointer" onclick="openLead('${e.lead_id}')">👤 ${esc(nameOf(e.lead_id))}</span>`:""}</div></div>
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;min-width:120px"><div class="m">${ago(e.received_at)}</div>
+   ${e.status==="New"?`<button class="btn sky sm" onclick="emailToLead('${e.id}')">Make lead</button><button class="btn ghost sm" onclick="notLead('${e.id}')">Not a lead</button>`:""}
+   ${e.status==="Lead"&&e.lead_id?`<button class="btn ghost sm" onclick="setEmail('${e.id}','Done')">Mark checked</button>`:""}
+   ${e.status==="Ignored"||e.status==="Done"?`<button class="btn ghost sm" onclick="setEmail('${e.id}','New')">Move back</button>`:""}
+   <a class="btn ghost sm" style="text-decoration:none" target="_blank" href="${gmailLink(e)}">Open in Gmail</a></div></div>`).join("")||`<div class="empty">${S.etab==="New"?"No new enquiry emails ✨":"Nothing here yet"}</div>`}</div>`;
+}
+async function setEmail(id,status,extra={}){const e=S.emails.find(x=>x.id===id);await save("emails",{...e,status,...extra});render()}
+function emailToLead(id){const e=S.emails.find(x=>x.id===id);S._fromEmail=id;
+ const site=(e.reason||"").startsWith("Enquiry site");
+ openLead(null,null,{name:site?"":(e.from_name&&e.from_name!==e.from_email?e.from_name:""),email:site?"":e.from_email,source:site&&/trustedtrader/.test(e.from_email)?"Trusted Trader":"Email",message:(e.subject?e.subject+"\n\n":"")+(e.snippet||""),
+  services:SERVICES.filter(sv=>((e.subject||"")+" "+(e.snippet||"")).toLowerCase().includes(sv.toLowerCase().split(" ")[0].replace("-plan","")))});}
+async function notLead(id){const e=S.emails.find(x=>x.id===id);
+ const block=confirm(`Mark as not a lead.\n\nAlso block ${e.from_email} so future emails from them are skipped?\n\nOK = block sender, Cancel = just this email`);
+ await setEmail(id,"Ignored");
+ if(block&&e.from_email){if(DEMO){toast("Sender blocked");return}
+  const {data}=await sb.from("settings").select("value").eq("key","email_block").maybeSingle();const list=(data&&data.value)||[];
+  if(!list.includes(e.from_email)){list.push(e.from_email);await sb.from("settings").upsert({key:"email_block",value:list})}toast("Sender blocked")}
+}
+
 /* ---------- IMPORT FROM NOTION (CSV export) ---------- */
 function importView(){
  const box=(k,t,d)=>`<div class="card" style="margin-bottom:12px"><h3>${t}</h3><div style="color:var(--muted);font-size:13px;margin-bottom:8px">${d}</div><input type="file" accept=".csv" id="imp-${k}"></div>`;
@@ -535,7 +573,7 @@ async function runImport(){
  if(!C&&!L&&!P){log.textContent="Choose at least one CSV file first.";return}
  log.textContent+=`\n✅ Done! Added ${nc} contacts, ${nl} leads, ${np} jobs. Duplicates were skipped.`;toast("Import finished");
 }
-function more(){return `<div class="top"><h1>More</h1></div><div class="card">${[["leads","All leads"],["contacts","Partners & trades"],["reports","Reports"],["settings","Templates & rules"],["import","Import from Notion"]].map(([v,t])=>`<div class="row clickable" onclick="go('${v}')"><div class="grow t">${t}</div>›</div>`).join("")}<div class="row clickable" onclick="logout()"><div class="grow t">Sign out</div></div></div>`}
+function more(){return `<div class="top"><h1>More</h1></div><div class="card">${[["leads","All leads"],["contacts","Partners & trades"],["reports","Reports"],["settings","Templates & rules"],["inbox","Email leads"],["import","Import from Notion"]].map(([v,t])=>`<div class="row clickable" onclick="go('${v}')"><div class="grow t">${t}</div>›</div>`).join("")}<div class="row clickable" onclick="logout()"><div class="grow t">Sign out</div></div></div>`}
 
 /* ---------- drawers ---------- */
 function openDrawer(h){$("#drawer").innerHTML=h;$("#drawer").classList.add("open");$("#ov").classList.add("open")}
@@ -544,8 +582,9 @@ const opts=(arr,v)=>arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).j
 const val=id=>{const e=document.getElementById(id);return e?e.value.trim():""};
 
 function newLead(){openLead(null)}
-function openLead(id,forceStage){
- const l=id?S.leads.find(x=>x.id===id):{status:"New",source:"Facebook",services:[]};
+function openLead(id,forceStage,prefill){
+ if(!prefill&&!id)S._fromEmail=null;
+ const l=id?S.leads.find(x=>x.id===id):{status:"New",source:"Facebook",services:[],...(prefill||{})};
  const st=forceStage||l.status;
  const acts=id?S.activities.filter(a=>a.lead_id===id).sort((a,b)=>b.created_at.localeCompare(a.created_at)):[];
  const job=id&&S.projects.find(p=>p.lead_id===id);
@@ -574,6 +613,7 @@ function openLead(id,forceStage){
  ${l.message?`<label>Their message</label><div class="auto" style="background:#F8FAFC;border-color:var(--line)">${esc(l.message)}</div>`:""}
  <label>Notes</label><textarea id="f-notes">${esc(l.notes||"")}</textarea>
  <div class="acts"><button class="btn" onclick="saveLead(${id?`'${id}'`:"null"})">Save</button>${id?`<button class="btn red" onclick="delLead('${id}')">Delete</button>`:""}</div>
+ ${id&&S.emails.some(e=>e.lead_id===id)?`<h3 style="margin-top:10px">Emails</h3>${S.emails.filter(e=>e.lead_id===id).map(e=>`<div class="row"><div class="grow"><div class="t">${esc(e.subject||"(no subject)")}</div><div class="m">${ago(e.received_at)}</div></div><a class="btn ghost sm" style="text-decoration:none" target="_blank" href="${gmailLink(e)}">Open</a></div>`).join("")}`:""}
  ${id?`<h3 style="margin-top:10px">Activity</h3><div style="display:flex;gap:6px;margin-top:8px"><input id="f-note" placeholder="Add a note..."><button class="btn sm" onclick="addNote('${id}')">Add</button></div>
  <div class="tl">${acts.map(a=>`<div class="it"><div>${esc(a.text)}</div><div class="m">${new Date(a.created_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${a.created_by&&a.created_by!=="demo"?" · "+esc(a.created_by):""}</div></div>`).join("")||`<div class="m">No activity yet</div>`}</div>`:""}`);
  toggleStageFields();
@@ -586,9 +626,10 @@ async function saveLead(id){
  if(status==="Lost"&&!val("f-lost"))return toast("Pick a lost reason so we learn from it");
  const base={...(old||{id:uid(),created_at:new Date().toISOString(),chase_count:0}),name,phone:val("f-phone"),email:val("f-email"),location:val("f-loc"),source:val("f-src"),
   priority:val("f-pri")||null,property_type:val("f-prop")||null,est_value:val("f-val")?Number(val("f-val")):null,referred_by:val("f-ref")||null,
-  services:[...document.querySelectorAll(".f-svc:checked")].map(i=>i.value),notes:val("f-notes"),site_visit:val("f-sv")||null,lost_reason:status==="Lost"?val("f-lost"):null};
+  services:[...document.querySelectorAll(".f-svc:checked")].map(i=>i.value),notes:val("f-notes"),...(!old&&S._fromEmail?(e=>({message:((e.subject||"")+"\n\n"+(e.snippet||"")).trim()}))(S.emails.find(x=>x.id===S._fromEmail)||{}):{}),site_visit:val("f-sv")||null,lost_reason:status==="Lost"?val("f-lost"):null};
  let l;
- if(!old){base.status=null;l=await setStage(base,status);await log(l.id,"created","Lead added");}
+ if(!old){base.status=null;l=await setStage(base,status);await log(l.id,"created",S._fromEmail?"Lead added from email":"Lead added");
+  if(S._fromEmail){const e=S.emails.find(x=>x.id===S._fromEmail);if(e)await save("emails",{...e,status:"Lead",lead_id:l.id});S._fromEmail=null}}
  else if(old.status!==status)l=await setStage(base,status);
  else{base.next_follow_up=val("f-next")||null;l=await save("leads",base)}
  if(old&&old.status===status&&val("f-next")!==(old.next_follow_up||""))await log(l.id,"note","Follow-up moved to "+fmt(val("f-next")));
@@ -672,6 +713,8 @@ function seed(){
   mk("Sample: Aisha P.","Won","Referral","Bathroom","Corstorphine, EH12",null,null,null,25)];
  S.contacts=[{id:uid(),name:"Sample: Local architect",category:"Architect / engineer",phone:"",created_at:t}];
  S.activities=S.leads.map(l=>({id:uid(),lead_id:l.id,type:"created",text:"Lead added (sample)",created_at:l.created_at}));
+ S.emails=[{id:uid(),gmail_id:"d1",thread_id:"d1",received_at:new Date(Date.now()-36e5).toISOString(),from_name:"Sample: Claire B.",from_email:"claire@example.com",subject:"Knocking through kitchen wall",snippet:"Hi, we have a tenement flat in Marchmont and would like the wall between kitchen and dining room removed. Could you quote and come for a site visit?",status:"New",reason:"Mentions: kitchen, tenement, quote, site visit"},
+  {id:uid(),gmail_id:"d2",thread_id:"d2",received_at:new Date(Date.now()-3*36e5).toISOString(),from_name:"Trusted Trader",from_email:"noreply@trustedtrader.scot",subject:"New enquiry: bathroom renovation",snippet:"A customer in EH10 has requested a quote for a bathroom renovation.",status:"New",reason:"Enquiry site: trustedtrader.scot"}];
  S.projects=[{id:uid(),lead_id:S.leads[4].id,name:"Sample: Aisha P. · Bathroom",stage:"In Progress",invoice_status:"Deposit Paid",created_at:t}];
  const r=localStorage.getItem("hpb_rules"),tp=localStorage.getItem("hpb_templates");if(r)S.rules={...DEFAULT_RULES,...JSON.parse(r)};if(tp)S.tpl={...DEFAULT_TPL,...JSON.parse(tp)};
  saveLocal();
