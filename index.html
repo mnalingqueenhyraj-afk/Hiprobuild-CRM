@@ -53,6 +53,7 @@ main{margin-left:236px;padding:30px 36px 80px;max-width:1500px}
 .top h1 small{display:block;font:500 13px Inter;color:var(--muted);letter-spacing:0;margin-top:4px}
 .badge{background:var(--red);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700}
 .badge:empty{display:none}
+.mnav .mb{position:absolute;top:-6px;right:-6px;margin:0}
 .badge.sky{background:var(--sky);color:var(--navy)}
 .grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
@@ -162,6 +163,7 @@ tr.clickable:hover td{background:var(--sky-l)}tr.clickable td{cursor:pointer}
   <nav class="mnav">
     <button data-v="dash" onclick="go('dash')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
     <button data-v="today" onclick="go('today')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>Follow-ups</button>
+    <button data-v="inbox" onclick="go('inbox')" style="position:relative"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg></span>Emails<b class="badge sky mb" id="m-inbox"></b></button>
     <button data-v="pipe" onclick="go('pipe')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Pipeline</button>
     <button data-v="jobs" onclick="go('jobs')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>Jobs</button>
     <button data-v="more" onclick="go('more')"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>More</button>
@@ -229,10 +231,32 @@ function saveLocal(){if(DEMO)localStorage.setItem(LS,JSON.stringify({leads:S.lea
 async function loadAll(){
  if(DEMO){const raw=localStorage.getItem(LS);if(raw)Object.assign(S,JSON.parse(raw));else seed();S.emails=S.emails||[];return}
  const [l,a,p,c,st]=await Promise.all(["leads","activities","projects","contacts","settings"].map(t=>sb.from(t).select("*")));
- const em=await sb.from("emails").select("*").order("received_at",{ascending:false}).limit(500);S.emails=em.data||[];
+ const em=await sb.from("emails").select("*").order("received_at",{ascending:false}).limit(500);S.emails=em.data||[];_mailErr=em.error?em.error.message:"";
  for(const r of [l,a,p,c])if(r.error)toast("Load error: "+r.error.message);
  S.leads=l.data||[];S.activities=a.data||[];S.projects=p.data||[];S.contacts=c.data||[];
  (st.data||[]).forEach(r=>{if(r.key==="rules")S.rules={...DEFAULT_RULES,...r.value};if(r.key==="templates")S.tpl={...DEFAULT_TPL,...r.value}});
+}
+let _busy=false,_last=0,_synced=Date.now(),_mailErr="";
+async function refresh(manual){
+ if(DEMO){render();return}
+ if(_busy||(!manual&&Date.now()-_last<5000))return;
+ if($("#drawer").classList.contains("open"))return; // never disturb a lead being edited
+ _busy=true;_last=Date.now();
+ try{
+  const [em,l,a,p,c]=await Promise.all([sb.from("emails").select("*").order("received_at",{ascending:false}).limit(500),...["leads","activities","projects","contacts"].map(t=>sb.from(t).select("*"))]);
+  if($("#drawer").classList.contains("open"))return;
+  const bad=[em,l,a,p,c].find(r=>r.error);_mailErr=em.error?em.error.message:"";
+  const had=new Set(S.emails.map(e=>e.id));
+  if(!em.error)S.emails=em.data;if(!l.error)S.leads=l.data;if(!a.error)S.activities=a.data;if(!p.error)S.projects=p.data;if(!c.error)S.contacts=c.data;
+  if(!bad)_synced=Date.now();
+  const fresh=S.emails.filter(e=>e.status==="New"&&!had.has(e.id)).length;
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"");
+  if(manual||(!typing&&!["settings","import"].includes(S.view)))render();
+  if(bad)toast("Could not refresh: "+bad.error.message);
+  else if(fresh)toast(fresh+" new enquiry email"+(fresh>1?"s":""));
+  else if(manual)toast("Up to date");
+ }catch(e){if(manual)toast("Could not refresh. Check your internet.")}
+ finally{_busy=false}
 }
 async function save(table,row){
  const list=S[table];const i=list.findIndex(x=>x.id===row.id);
@@ -304,7 +328,7 @@ async function copyMsg(id){const l=S.leads.find(x=>x.id===id);await navigator.cl
 /* ---------- navigation ---------- */
 function go(v){S.view=v;document.querySelectorAll("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));render();window.scrollTo(0,0)}
 function render(){
- const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";const ni=S.emails.filter(e=>e.status==="New").length;$("#b-inbox").textContent=ni||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
+ const n=dueLeads().length+reviewDue().length;$("#b-today").textContent=n||"";const ni=S.emails.filter(e=>e.status==="New").length;$("#b-inbox").textContent=ni||"";$("#m-inbox").textContent=ni||"";document.title=(n?`(${n}) `:"")+"Hiprobuild CRM";
  const V={dash,today,pipe,leads,jobs,contacts,reports,settings,more,import:importView,inbox}[S.view]||dash;
  $("#main").innerHTML=`<div class="m-logo"><svg viewBox="0 0 809 560" fill="#8EC1E4" aria-hidden="true"><rect x="0.0" y="260" width="34" height="300"/><rect x="77.5" y="210" width="34" height="350"/><rect x="155.0" y="160" width="34" height="400"/><rect x="232.5" y="110" width="34" height="450"/><rect x="310.0" y="60" width="34" height="500"/><rect x="387.5" y="10" width="34" height="550"/><rect x="465.0" y="60" width="34" height="500"/><rect x="542.5" y="110" width="34" height="450"/><rect x="620.0" y="160" width="34" height="400"/><rect x="697.5" y="210" width="34" height="350"/><rect x="775.0" y="260" width="34" height="300"/></svg><div class="wm">HIPROBUILD</div></div>`+iosHint()+(DEMO?`<div class="demo">Demo mode: data is saved on this device only. Add your Supabase details to sync with Karol (see the setup guide).</div>`:"")+V();
  if(S.view==="pipe")bindDrag();
@@ -475,6 +499,8 @@ function inbox(){
  const L=S.emails.filter(e=>e.status===S.etab).sort((a,b)=>(b.received_at||"").localeCompare(a.received_at||""));
  const nameOf=id=>{const l=S.leads.find(x=>x.id===id);return l?l.name:""};
  return topbar("Email leads")+`<div class="auto">Enquiry emails sent to <b>${SEND_FROM}</b> appear here automatically. Sales pitches, newsletters and personal emails are filtered out. Check each one, then tap <b>Make lead</b> or <b>Not a lead</b>.</div>
+ ${_mailErr?`<div class="auto" style="color:#B3261E">Emails could not load: ${esc(_mailErr)}</div>`:""}
+ <div class="m" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn ghost sm" onclick="refresh(true)">Refresh</button><span>Signed in as ${esc(S.user||"")}<br>App checked ${ago(_synced)} · Newest email in CRM: ${S.emails.length?ago(S.emails.map(e=>e.received_at||"").sort().pop()):"none"}</span></div>
  <div class="filters">${tabs.map(([k,t])=>`<button class="btn ${S.etab===k?"":"ghost"} sm" onclick="S.etab='${k}';render()">${t} (${S.emails.filter(e=>e.status===k).length})</button>`).join("")}</div>
  <div class="card">${L.map(e=>`<div class="row" style="align-items:flex-start">
   <div class="grow"><div class="t">${esc(e.from_name||e.from_email)} <span class="m" style="font-weight:400">${esc(e.from_email||"")}</span></div>
@@ -758,7 +784,10 @@ async function start(user){
    if(!$("#drawer").classList.contains("open"))render();
   }).subscribe();
  }
- setInterval(render,5*60*1000); // refresh due dates every 5 mins
+ setInterval(()=>refresh(),2*60*1000); // fetch new emails and leads every 2 mins
+ // phones pause apps in the background, so fetch again whenever the app is reopened
+ const wake=()=>{if(document.visibilityState==="visible")refresh()};
+ document.addEventListener("visibilitychange",wake);addEventListener("pageshow",wake);addEventListener("focus",wake);addEventListener("online",wake);
 }
 (async()=>{
  if(DEMO)return start(null);

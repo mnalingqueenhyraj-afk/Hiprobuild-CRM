@@ -1,6 +1,6 @@
 // Hiprobuild CRM service worker: makes the app installable and quick to open.
 // Pages load fresh from the network first; the saved copy is only used when offline.
-const CACHE = "hpb-crm-v5";
+const CACHE = "hpb-crm-v6";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
